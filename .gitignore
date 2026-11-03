@@ -9,3 +9,6 @@ lvim/ignore
 #Agents
 .claude/worktrees
 .claude/settings.local.json
+
+#Python
+__pycache__/
