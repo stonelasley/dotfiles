@@ -96,6 +96,30 @@
     or (lifeos_deploy_core.stdout | from_json).runtimeCopied | int > 0
   tags: [lifeos, pai]
 
+# DeployCore skips install/agents, so the researcher agents the Research skill
+# calls by subagent_type never landed. Only the two that work are installed:
+# Gemini/Perplexity fail the Workflow structured-output contract, and every
+# installed agent's description costs context in every session.
+# copy/force=no keeps the role additive like the payload tools: a locally edited
+# agent is never clobbered, but nor does a submodule bump refresh it.
+- name: ensure agents dir exists
+  file:
+    path: "{{ lifeos_config_root }}/agents"
+    state: directory
+    mode: '0755'
+  tags: [lifeos, pai]
+
+- name: copy lifeos agents
+  copy:
+    src: "{{ lifeos_payload }}/install/agents/{{ item }}.md"
+    dest: "{{ lifeos_config_root }}/agents/{{ item }}.md"
+    force: false
+    mode: '0644'
+  loop:
+    - ClaudeResearcher
+    - CodexResearcher
+  tags: [lifeos, pai]
+
 # Personal tree, kept outside this repo at {{ lifeos_config_dir }}/USER
 - name: scaffold user tree
   command: bun Tools/ScaffoldUser.ts --apply --config-dir {{ lifeos_config_dir }}
