@@ -36,6 +36,3 @@ function azp() {
   command az pipelines "$@"
 }
 
-function lscolors() {
-  print -rl -- $(ls ~/.st1/.vendor/chriskempson-base16-shell/scripts(:r))
-}
