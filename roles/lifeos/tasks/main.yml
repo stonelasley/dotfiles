@@ -120,6 +120,21 @@
     - CodexResearcher
   tags: [lifeos, pai]
 
+# The payload agents carry no model, so they inherit the session's top rung. CodexResearcher's
+# thinking happens inside `codex exec`; its Claude side composes the call and relays the answer.
+# Pinned here, not by hand, because the copy above uses force: false.
+- name: pin lifeos researcher agent models
+  lineinfile:
+    path: "{{ lifeos_config_root }}/agents/{{ item.agent }}.md"
+    regexp: "^{{ item.key }}:"
+    line: "{{ item.key }}: {{ item.value }}"
+    insertafter: "^name: {{ item.agent }}$"
+  loop:
+    - { agent: ClaudeResearcher, key: model, value: sonnet }
+    - { agent: CodexResearcher, key: model, value: sonnet }
+    - { agent: CodexResearcher, key: effort, value: low }
+  tags: [lifeos, pai]
+
 # Personal tree, kept outside this repo at {{ lifeos_config_dir }}/USER
 - name: scaffold user tree
   command: bun Tools/ScaffoldUser.ts --apply --config-dir {{ lifeos_config_dir }}
