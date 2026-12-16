@@ -15,7 +15,7 @@ All decisions live in `scripts/lumber-jack.sh`. Your job is to run it and relay 
 From the repo the user is in:
 
 ```bash
-bash ~/.claude/skills/lumber-jack/scripts/lumber-jack.sh [--dry-run] [--idle-days N] [--grace-hours N]
+bash "${CLAUDE_SKILL_DIR}/scripts/lumber-jack.sh" [--dry-run] [--idle-days N] [--grace-hours N]
 ```
 
 Use a 600000 ms timeout; the final trash delete can be slow on Windows. If it times out after printing the summary line, that's fine — the next run finishes the delete.
@@ -32,7 +32,7 @@ Reply with only: the summary line, the `CUT`/`WOULD`/`FAIL` rows, and a one-line
 ## Hourly
 
 - **In-session:** `/loop 1h /lumber-jack` (runs on Haiku).
-- **Zero-token, no open session (Windows):** `pwsh ~/.claude/skills/lumber-jack/scripts/schedule.ps1 -Repo <repo>`; add `-Remove` to unregister. Log lands in `<git-common-dir>/lumber-jack.log`.
+- **Zero-token, no open session (Windows):** `pwsh "${CLAUDE_SKILL_DIR}/scripts/schedule.ps1" -Repo <repo>`; add `-Remove` to unregister. Log lands in `<git-common-dir>/lumber-jack.log`.
 
 ## Protecting a worktree
 

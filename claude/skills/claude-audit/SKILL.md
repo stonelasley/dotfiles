@@ -21,7 +21,7 @@ Rank ruthlessly.
 ## 1. Gather: one call
 
 ```bash
-python3 ~/.claude/skills/claude-audit/scripts/gather.py [--releases N | --since V | --installed] [--repo-only]
+python3 "${CLAUDE_SKILL_DIR}/scripts/gather.py" [--releases N | --since V | --installed] [--repo-only]
 ```
 
 It runs the inventory, the usage scan of local transcripts and the changelog fetch, then prints a
@@ -51,8 +51,7 @@ digest is meant to replace reading:
 - Never `cat` or `Read` the full data files. `rg` them for the one row you need.
 - Don't re-derive anything the digest already measured (usage counts, hook errors, sizes).
 
-If `~/.claude/skills/claude-audit` doesn't resolve, use this SKILL.md's directory. If the changelog
-fetch fails, the digest says so. Finish the audit without it and label that section "not checked".
+If the changelog fetch fails, the digest says so. Finish the audit without it and label that section "not checked".
 Don't reconstruct release notes from memory.
 
 ## 2. Audit
